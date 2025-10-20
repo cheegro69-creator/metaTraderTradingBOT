@@ -1,0 +1,31 @@
+account:
+  login: 1234567
+  password: secret
+  server: MetaQuotes-Demo
+
+data:
+  refresh_interval_sec: 60
+  history_days: 60
+  cache_directory: ~/.cache/mt5bot
+
+risk:
+  max_risk_per_trade: 0.01
+  max_daily_drawdown: 0.05
+  stop_loss_atr_multiple: 1.8
+  take_profit_atr_multiple: 3.0
+
+strategies:
+  - name: multi_timeframe_momentum
+    symbol: EURUSD
+    parameters:
+      fast_period: 21
+      slow_period: 55
+      atr_period: 14
+      min_confidence: 0.6
+    timeframes:
+      - timeframe: H1
+        lookback: 250
+      - timeframe: H4
+        lookback: 250
+      - timeframe: D1
+        lookback: 200
