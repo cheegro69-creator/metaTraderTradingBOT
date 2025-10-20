@@ -1,0 +1,56 @@
+meta_trader:
+  login: 0
+  password: ""
+  server: ""
+  path: null
+  timezone: "UTC"
+
+engine:
+  symbols: ["EURUSD", "GBPUSD", "XAUUSD"]
+  timeframe: "M5"
+  warmup_bars: 500
+  max_bars: 2000
+  polling_interval_seconds: 60
+  max_parallel_symbols: 3
+  cache_data: true
+
+risk:
+  account_equity_risk_pct: 1.0
+  max_positions: 5
+  atr_period: 14
+  atr_multiplier: 2.0
+  max_leverage: 10
+  slippage_pips: 0.2
+
+strategies:
+  - name: momentum
+    weight: 0.45
+    params:
+      fast_ema: 12
+      slow_ema: 26
+      signal_ema: 9
+      rsi_period: 14
+      rsi_threshold: 55
+  - name: mean_reversion
+    weight: 0.3
+    params:
+      lookback: 20
+      entry_z: 1.5
+      exit_z: 0.3
+      adx_period: 14
+  - name: volatility_breakout
+    weight: 0.25
+    params:
+      atr_period: 20
+      atr_multiplier: 1.8
+      lookback: 10
+
+backtest:
+  start: "2023-01-01"
+  end: "2023-06-30"
+  initial_balance: 100000
+  commission_per_lot: 3.5
+  optimization:
+    walkforward_windows: 3
+    scoring_metric: "sharpe"
+    top_k: 2
